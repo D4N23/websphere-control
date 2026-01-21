@@ -1,0 +1,78 @@
+{
+  "name": "websphere-control",
+  "displayName": "websphere-control",
+  "description": "websphere",
+  "version": "0.0.1",
+  "publisher": "danilo-sampaio",
+  "engines": {
+    "vscode": "^1.108.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration":{
+      "title": "WebSphere Control",
+      "properties": {
+        "websphere.home":{
+          "type": "string",
+          "default": "C:\\IBM\\WebSphere\\AppServer",
+          "description": "Caminho do WebSphere AppServer"
+        },
+        "websphere.serverName":{
+          "type": "string",
+          "default": "server1",
+          "description": "Nome do Servidor"
+        },
+        "websphere.proofile":{
+          "type": "string",
+          "default": "",
+          "description": "Perfil do WebSphere"
+        },
+          "websphere.logsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Caminho customizado para a pasta de logs do WebSphere (opcional)"
+        }
+      }
+    },
+    "commands":[
+      {
+        "command": "websphere.start",
+        "title": "WebSphere: Start Server"
+      },
+      {
+        "command": "websphere.stop",
+        "title": "WebSphere: Stop Server"
+      },
+      {
+        "command": "websphere.restart",
+        "title": "WebSphere: Restart Server"
+      },
+      {
+        "command": "websphere.logs",
+        "title": "WebSphere: Show Logs"
+      }
+    ]    
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.52.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
